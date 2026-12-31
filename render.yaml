@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mitra
+    runtime: python
+    plan: free   # data is kept in Supabase
+    buildCommand: "true"
+    startCommand: python server.py
+    envVars:
+      - { key: MITRA_HOST, value: 0.0.0.0 }
+      - { key: MITRA_BOT_TOKEN, sync: false }
+      - { key: MITRA_OWNER_IDS, sync: false }
+      - { key: SUPABASE_URL, sync: false }
+      - { key: SUPABASE_KEY, sync: false }
